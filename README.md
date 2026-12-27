@@ -7,6 +7,7 @@ A personal AI agent harness built from scratch in Python. I'm building this with
 - Raw Python agent `while` loop running locally against Ollama (`gemma4:latest`) via the OpenAI-compatible API
 - Pydantic `Message` validation with 1-to-1 `tool_call_id` pairing (supports parallel tool calls and unknown-tool fallbacks)
 - Bounded iteration budget (`MAX_STEP`) with a tool-free Grace Call wrap-up so runaway loops exit cleanly
+- Byte-stable `SYSTEM_PROMPT` at `messages[0]` + live OpenInference tracing to Arize Phoenix (`OpenAIInstrumentor`)
 
 ## Quick Start
 
@@ -15,13 +16,13 @@ Requires Python 3.14+, [`uv`](https://docs.astral.sh/uv/), and [Ollama](https://
 ```bash
 uv sync
 cp .env.example .env
-uv run loop.py
+uv run main.py
 ```
 
 ## Roadmap
 
-- [ ] **Stage 1:** Core loop, tool-call pairing, iteration budget & grace call, byte-stable prompt caching, Arize Phoenix tracing *(in progress)*
-- [ ] **Stage 2:** Provider layer (Ollama, LM Studio, OpenAI, Gemini) & System 1 / System 2 auxiliary routing
+- [x] **Stage 1:** Core loop, tool-call pairing, iteration budget & grace call, byte-stable prompt caching, Arize Phoenix tracing
+- [ ] **Stage 2:** Provider layer (Ollama, LM Studio, OpenAI, Gemini) & System 1 / System 2 auxiliary routing *(up next)*
 - [ ] **Stage 3:** Tool registry, inline vs. external tools, and scoped permissions
 - [ ] **Stage 4:** Durable checkpoints, Event Stream, and Postgres + `pgvector` hybrid memory
 - [ ] **Stage 5:** 2-layer context compaction, repetition guards, and mid-loop steering

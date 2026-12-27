@@ -5,6 +5,8 @@ description = "Personal AI agent harness built from scratch in Python"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "arize-phoenix-otel>=0.17.4",
     "openai>=3.76.1",
+    "openinference-instrumentation-openai>=0.1.81",
     "python-dotenv>=1.2.4",
 ]
