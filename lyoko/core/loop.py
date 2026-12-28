@@ -1,28 +1,29 @@
 import json
 
 from dotenv import load_dotenv
-from openai import OpenAI
 
 from lyoko.core.messages import Message
 from lyoko.core.prompts import SYSTEM_PROMPT
 from lyoko.core.tracing import tracer
 from lyoko.tools.weather import get_weather, tools
+from lyoko.providers.registry import build_client
 
 load_dotenv()
 
-client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
-
-MAX_STEP = 5
-
-
 @tracer.agent
-def run_agent(user_message: str, model: str = "gemma4:latest") -> str:
+def run_agent(user_message: str, provider: str = "gemma4") -> str:
     """Run the core agent loop for one user turn and return the final text."""
+
+    bundle = build_client(provider)
+    client = bundle["client"]
+    model = bundle["model"]
+
     messages = [
         Message(role="system", content=SYSTEM_PROMPT),
         Message(role="user", content=user_message),
     ]
 
+    MAX_STEP = 5
     steps = 0
     finished = False
     final_text = ""
