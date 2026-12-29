@@ -7,12 +7,15 @@ from lyoko.core.prompts import SYSTEM_PROMPT
 from lyoko.core.tracing import tracer
 from lyoko.tools.weather import get_weather, tools
 from lyoko.providers.registry import build_client
+from lyoko.providers.auxiliary import generate_title
 
 load_dotenv()
 
 @tracer.agent
 def run_agent(user_message: str, provider: str = "gemma4") -> str:
     """Run the core agent loop for one user turn and return the final text."""
+    title = generate_title(user_message)
+    print(f"Title: {title}")
 
     bundle = build_client(provider)
     client = bundle["client"]

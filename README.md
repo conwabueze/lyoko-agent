@@ -8,6 +8,7 @@ A personal AI agent harness built from scratch in Python. I'm building this with
 - Pydantic `Message` validation with 1-to-1 `tool_call_id` pairing (supports parallel tool calls and unknown-tool fallbacks)
 - Bounded iteration budget (`MAX_STEP`) with a tool-free Grace Call wrap-up so runaway loops exit cleanly
 - Byte-stable `SYSTEM_PROMPT` at `messages[0]` + live OpenInference tracing to Arize Phoenix (`OpenAIInstrumentor`)
+- Declarative `ProviderProfile` registry (Ollama local models + OpenAI) and System 1 auxiliary model routing (`aux_title`)
 
 ## Quick Start
 
@@ -22,8 +23,8 @@ uv run main.py
 ## Roadmap
 
 - [x] **Stage 1:** Core loop, tool-call pairing, iteration budget & grace call, byte-stable prompt caching, Arize Phoenix tracing
-- [ ] **Stage 2:** Provider layer (Ollama, LM Studio, OpenAI, Gemini) & System 1 / System 2 auxiliary routing *(up next)*
-- [ ] **Stage 3:** Tool registry, inline vs. external tools, and scoped permissions
+- [x] **Stage 2:** Provider layer (Ollama, LM Studio, OpenAI, Gemini) & System 1 / System 2 auxiliary routing
+- [ ] **Stage 3:** Tool registry, inline vs. external tools, and scoped permissions *(up next)*
 - [ ] **Stage 4:** Durable checkpoints, Event Stream, and Postgres + `pgvector` hybrid memory
 - [ ] **Stage 5:** 2-layer context compaction, repetition guards, and mid-loop steering
 - [ ] **Stage 6:** Multi-surface gateways (CLI, Telegram/Discord, Web UI), Docker sandbox, and MCP server
