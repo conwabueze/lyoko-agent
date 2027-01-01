@@ -5,7 +5,8 @@ from dotenv import load_dotenv
 from lyoko.core.messages import Message
 from lyoko.core.prompts import SYSTEM_PROMPT
 from lyoko.core.tracing import tracer
-from lyoko.tools.weather import get_weather, tools
+from lyoko.tools.registry import registry
+import lyoko.tools
 from lyoko.providers.registry import build_client
 from lyoko.providers.auxiliary import generate_title
 
@@ -34,7 +35,7 @@ def run_agent(user_message: str, provider: str = "gemma4") -> str:
     while steps < MAX_STEP:
         # Send messages + tool menu to the Brain
         response = client.chat.completions.create(
-            model=model, messages=messages, tools=tools
+            model=model, messages=messages, tools=registry.schema()
         ).choices[0].message
 
         # Append the Brain's reply to the ongoing messages
@@ -57,14 +58,11 @@ def run_agent(user_message: str, provider: str = "gemma4") -> str:
         # Execute every requested tool and pair each result with its tool_call_id
         for tool in tool_message:
             tool_name = tool.function.name
-            tool_args = json.loads(tool.function.arguments)
+            tool_args = tool.function.arguments
             tool_id = tool.id
 
-            if tool_name == "get_weather":
-                weather = get_weather(tool_args["city"])
-                messages.append(Message(role="tool", content=weather, tool_call_id=tool_id))
-            else:
-                messages.append(Message(role="tool", content="Tool not found.", tool_call_id=tool_id))
+            tool_result = registry.execute(tool_name, tool_args)
+            messages.append(Message(role="tool", content=tool_result, tool_call_id=tool_id))
 
         steps += 1
 
